@@ -1,7 +1,10 @@
-AWSTemplateFormatVersion: 2019-09-09
-Resorces:
+#Edit to correct errors
+#Rev #1.0
+#Date: 08-12-2025
+AWSTemplateFormatVersion: "2010-09-09"
+Resources:
   S3Bucket:
-    Type: 'AWS:S3:Bucket'
+    Type: 'AWS::S3::Bucket'
     Properties:
       PublicAccessBlockConfiguration:
         BlockPublicAcls: false
@@ -13,8 +16,9 @@ Resorces:
         ErrorDocument: error.html
     DeletionPolicy: Retain
     UpdateReplacePolicy: Retain
-BucketPolicy:
-    #Type: 'AWS::S3::BucketPolicy'
+
+  BucketPolicy:
+    Type: 'AWS::S3::BucketPolicy'
     Properties:
       PolicyDocument:
         Id: MyPolicy
@@ -30,6 +34,7 @@ BucketPolicy:
                 - !Ref S3Bucket
                 - /*
       Bucket: !Ref S3Bucket
+
 Outputs:
   WebsiteURL:
     Value: !GetAtt 
